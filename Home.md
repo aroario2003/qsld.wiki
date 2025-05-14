@@ -32,7 +32,7 @@ Every quantum system has a wave function which defines how it will evolve over t
 
 <div align="center">
 
-$`\vline\;\alpha\;\vline^{\; 2}`$
+$`|\alpha|^{\; 2}`$
 
 </div>
 
@@ -40,7 +40,7 @@ The magnitude is denoted by the vertical lines surrounding $`\alpha`$. The magni
 
 <div align="center">
 
-$`\vline\;\alpha\;\vline = \sqrt{a^2 + b^2}`$
+$`|\alpha| = \sqrt{a^2 + b^2}`$
 
 </div>
 
@@ -48,7 +48,7 @@ Once you square the value returned by that equation, you will get a real number 
 
 <div align="center">
 
-$`\vline\;\alpha\;\vline^{\; 2} + \vline\;\beta\;\vline^{\; 2} = 1`$
+$`|\alpha|^{\; 2} + |\beta|^{\; 2} = 1`$
 
 </div>
 
