@@ -25,3 +25,43 @@ $`\ket{0} = \begin{pmatrix} 1 & 0 \end{pmatrix}`$
 This notation with the straight line and then some numbers and then an angled bracket is called a **ket**, their is a counterpart to the ket called a **bra** and both of them together make up **bra-ket** notation. The bra will be important later and does have an important mathematical meaning, however, that is overly complex for our current understanding. As you can also see from the example above, their is a one in the zeroeth index of the vector and that represents "ket 0", this is the standard verbal formalism for speaking about qubit states. 
 
 Going back to the idea of particles being used as qubits, the basis states $`\ket{0}`$ and $`\ket{1}`$ are said to be in the **computational basis**. This is because when speaking of particles instead of referring to the basis states in terms of 0 and/or 1, we commonly talk about spin. To translate, a particle can be either spinning up or spinning down or in a superposition of both. This represents the same idea as the computational basis but now in what is referred to as the **spin basis**. The idea of a basis will come up many times throughout this document, a basis can be defined as a specific chosen representation of a system which can be changed based on context.
+
+## The Wave Function
+
+Every quantum system has a wave function which defines how it will evolve over time. This wave function is typically denoted by the greek letter psi ($`\Psi`$) which is a complex valued vector of probability amplitudes. Now what I just wrote might sound like gibberish, so lets break it down, the term __complex valued__ means that all of the values in the vector are complex numbers. These numbers typically takes the form a+bi, so each one has a real and imaginary component. If you do not know what an imaginary number is or how they work, please look them up and learn the basics because they will be important throughout this document. Now the term __probability amplitudes__ means that the elements within this vector define the amplitude of the wave at a given point. For example, the first element may define the first ridge or trough of the wave, if you can imagine that. However, these amplitudes are complex and can be negative, so you may ask and rightly so, how does this translate to probabilities. Well, in order to get the probability of a given state from its complex amplitude, you must take the complex numbers magnitude and square it. The notation for this is as follows:
+
+<div align="center">
+
+$`\vline\;\alpha\;\vline^{\; 2}`$
+
+</div>
+
+The magnitude is denoted by the vertical lines surrounding $`\alpha`$. The magnitude is typically taken, following the equation:
+
+<div align="center">
+
+$`\vline\;\alpha\;\vline = \sqrt{a^2 + b^2}`$
+
+</div>
+
+Once you square the value returned by that equation, you will get a real number which represents the probability of the given state. In addition, the probabilities in their real number form must add up to one at all times, this is defined mathematically as follows:
+
+<div align="center">
+
+$`\vline\;\alpha\;\vline^{\; 2} + \vline\;\beta\;\vline^{\; 2} = 1`$
+
+</div>
+
+This means that if I have two complex probability amplitudes in the state vector, their magnitudes squared must always add up to 1.
+
+## Superposition
+
+Formally, superpositon can be defined as a linear combination of basis states with some complex probability amplitude associated with each one. The equation can be defined as follows:
+
+<div align="center">
+
+$`\ket{\Psi} = \alpha\ket{0} + \beta\ket{1}`$
+
+</div>
+
+This says that the basis state $`\ket{0}`$ has some complex probability amplitude $`\alpha`$  and the basis state $`\ket{1}`$ has some complex probability amplitude $`\beta`$. These two probabilities can be equal even though they have different notations for their probabilities in the equation, this will be important in a little bit. 
