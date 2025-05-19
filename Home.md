@@ -83,7 +83,7 @@ H = \frac{1}{\sqrt{2}}
     \begin{bmatrix}
     1 & 1\\
     1 & -1
-    \end{bmatrix}\\
+    \end{bmatrix}
 ```
 
 This distributes the probability amplitude $`\frac{1}{\sqrt{2}} + 0i`$ over all states of the system. In general, applying the hadamard gate to every qubit in a system puts it into an equal superposition over all states. The resulting state from a hadamard gate in a single qubit system can be defined mathematically as:
