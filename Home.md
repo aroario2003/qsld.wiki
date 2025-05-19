@@ -52,7 +52,7 @@ $`|\alpha|^{\; 2} + |\beta|^{\; 2} = 1`$
 
 </div>
 
-This means that if I have two complex probability amplitudes in the state vector, their magnitudes squared must always add up to 1.
+This means that if I have two complex probability amplitudes in the state vector, their magnitudes squared must always add up to 1. This condition can be generalized to any number of probabilities, no matter how many you have, they must always add up to one. If at some point they do not, then you did something wrong at some point during computation.
 
 ## Superposition
 
@@ -64,4 +64,43 @@ $`\ket{\Psi} = \alpha\ket{0} + \beta\ket{1}`$
 
 </div>
 
-This says that the basis state $`\ket{0}`$ has some complex probability amplitude $`\alpha`$  and the basis state $`\ket{1}`$ has some complex probability amplitude $`\beta`$. These two probabilities can be equal even though they have different notations for their probabilities in the equation, this will be important in a little bit. 
+This says that the basis state $`\ket{0}`$ has some complex probability amplitude $`\alpha`$  and the basis state $`\ket{1}`$ has some complex probability amplitude $`\beta`$. These two probabilities can be equal even though they have different notations for their probabilities in the equation, this will be important.
+
+## Quantum Gates
+
+Just like in classical computation, in quantum computation their are gates called quantum gates which act on qubits in order to manipulate into states which will eventually give the correct answer to some problem. These quantum gates unlike in classical computation are defined by matrices and these are matrices are called unitary. These unitary matrices are called such because they perserve the probabilities within the state vector of the quantum system. That is, no matter how many you apply to the state vector $`\Psi`$, the normalization condition:
+
+$`|\alpha|^{\; 2} + |\beta|^{\; 2} = 1`$
+
+will remain true. This allows for the state vector to be manipulated over and over again without violating the normalization condition. There are different kinds of quantum gates, some that act on one qubit and others that act on two or more qubits. As you will learn later, the one qubit gates can be made to act on multiple qubits at a time by using different techniques mathematically. We will discuss each gate and what it does in the next sections.
+
+### The Hadamard Gate
+
+The hadamard gate is the most fundamental quantum gate, it is the gate that puts the state vector into superposition by distributing an equal probability amplitude over all possible states in the state vector. The hadamard gate matrix looks like:
+
+```math
+H = \frac{1}{\sqrt{2}}
+    \begin{bmatrix}
+    1 & 1\\
+    1 & -1
+    \end{bmatrix}\\
+```
+
+This distributes the probability amplitude $`\frac{1}{\sqrt{2}} + 0i`$ over all states of the system. In general, applying the hadamard gate to every qubit in a system puts it into an equal superposition over all states. The resulting state from a hadamard gate in a single qubit system can be defined mathematically as:
+
+$`\ket{\Psi} = \frac{1}{\sqrt{2}}(\ket{0} + \ket{1})`$
+
+To fully show the effects of the hadamard gate and how to use it in the simulator, lets look at a code example (This can also be found as the first example in the `examples/` directory):
+
+```d
+import std.stdio;
+import quantum.pure_state.qc;
+
+QuantumCircuit qc = QuantumCircuit(1);
+qc.hadamard(0);
+writeln(qc.state.elems);
+```
+
+Before we get to the result of this code, lets break down what it's doing, first we import some libraries, the first of which is for writting to the stdout and then we import the most important thing, the `QuantumCircuit` object which is what defines most of the quantum system and gates which can be applied. After that, we initialize a `QuantumCircuit` object with one qubit, this means that their will be two possible states in the system and the state vector should be of length two. Then we apply a hadamard gate to the first and only qubit in the system. After that we write out the state vector by accessing an internal array of the complex valued probability amplitudes. The output of the code is: `[0.707107+0i, 0.707107+0i]`, This signifies that the hadamard was applied to both basis states of the system with an equal probability distribution because the magnitude squared of 0.707...+0i is 0.5..., which adds up to one, which satisfies the normalization condition.
+
+
