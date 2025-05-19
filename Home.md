@@ -68,7 +68,7 @@ This says that the basis state $`\ket{0}`$ has some complex probability amplitud
 
 ## Quantum Gates
 
-Just like in classical computation, in quantum computation their are gates called quantum gates which act on qubits in order to manipulate into states which will eventually give the correct answer to some problem. These quantum gates unlike in classical computation are defined by matrices and these are matrices are called unitary. These unitary matrices are called such because they perserve the probabilities within the state vector of the quantum system. That is, no matter how many you apply to the state vector $`\Psi`$, the normalization condition:
+Just like in classical computation, in quantum computation their are gates called quantum gates which act on qubits in order to manipulate them into states which will eventually give the correct answer to some problem. These quantum gates unlike in classical computation are defined by matrices and these are matrices are called unitary. These unitary matrices are called such because they perserve the probabilities within the state vector of the quantum system. That is, no matter how many you apply to the state vector $`\Psi`$, the normalization condition:
 
 $`|\alpha|^{\; 2} + |\beta|^{\; 2} = 1`$
 
@@ -96,11 +96,12 @@ To fully show the effects of the hadamard gate and how to use it in the simulato
 import std.stdio;
 import quantum.pure_state.qc;
 
-QuantumCircuit qc = QuantumCircuit(1);
-qc.hadamard(0);
-writeln(qc.state.elems);
+void main() {
+    QuantumCircuit qc = QuantumCircuit(1);
+    qc.hadamard(0);
+    writeln(qc.state.elems);
+}
 ```
 
 Before we get to the result of this code, lets break down what it's doing, first we import some libraries, the first of which is for writting to the stdout and then we import the most important thing, the `QuantumCircuit` object which is what defines most of the quantum system and gates which can be applied. After that, we initialize a `QuantumCircuit` object with one qubit, this means that their will be two possible states in the system and the state vector should be of length two. Then we apply a hadamard gate to the first and only qubit in the system. After that we write out the state vector by accessing an internal array of the complex valued probability amplitudes. The output of the code is: `[0.707107+0i, 0.707107+0i]`, This signifies that the hadamard was applied to both basis states of the system with an equal probability distribution because the magnitude squared of 0.707...+0i is 0.5..., which adds up to one, which satisfies the normalization condition.
-
 
