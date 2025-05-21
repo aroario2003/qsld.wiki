@@ -66,6 +66,12 @@ $`\ket{\Psi} = \alpha\ket{0} + \beta\ket{1}`$
 
 This says that the basis state $`\ket{0}`$ has some complex probability amplitude $`\alpha`$  and the basis state $`\ket{1}`$ has some complex probability amplitude $`\beta`$. These two probabilities can be equal even though they have different notations for their probabilities in the equation, this will be important.
 
+## Phase And Interference
+
+In order for a quantum computer to get the correct answer, it must be able to amplify the probability of the correct final result and decrease the probability of the incorrect results. This is where interference enters the picture, Generally, when you have qubits in superposition their individual wave functions interact either constructively (constructive interference) or destructively (destructive interference). When two waves interact constructively, their probability amplitudes multiply to get bigger, therefore making the real numbered probability bigger. When two waves interfere destructively, their amplitudes will multiply to cancel out or get smaller, therefore making the real numbered probabilities smaller.
+
+However, just having two waves interfere naturally may not be what you want and you may want to manipulate how they interfere. This is what phase allows you to do to some degree. A phase shift in terms of a continuous wave means that you shift the ridges and troughs in the wave in some direction in order to cause a different kind of interference between parts of the waves. Phase in mathematicaly terms in represented as an exponential and is generally described as a rotation around in the unit circle in radians. The formal mathematical notation is $`e^{i\theta}`$. This will also be very important.
+
 ## Quantum Gates
 
 Just like in classical computation, in quantum computation their are gates called quantum gates which act on qubits in order to manipulate them into states which will eventually give the correct answer to some problem. These quantum gates unlike in classical computation are defined by matrices and these are matrices are called unitary. These unitary matrices are called such because they perserve the probabilities within the state vector of the quantum system. That is, no matter how many you apply to the state vector $`\Psi`$, the normalization condition:
@@ -103,5 +109,35 @@ void main() {
 }
 ```
 
-Before we get to the result of this code, lets break down what it's doing, first we import some libraries, the first of which is for writting to the stdout and then we import the most important thing, the `QuantumCircuit` object which is what defines most of the quantum system and gates which can be applied. After that, we initialize a `QuantumCircuit` object with one qubit, this means that their will be two possible states in the system and the state vector should be of length two. Then we apply a hadamard gate to the first and only qubit in the system. After that we write out the state vector by accessing an internal array of the complex valued probability amplitudes. The output of the code is: `[0.707107+0i, 0.707107+0i]`, This signifies that the hadamard was applied to both basis states of the system with an equal probability distribution because the magnitude squared of 0.707...+0i is 0.5..., which adds up to one, which satisfies the normalization condition.
+Before we get to the result of this code, lets break down what it's doing, first we import some libraries, the first of which is for writting to the stdout and then we import the most important thing, the `QuantumCircuit` object which is what defines most of the quantum system and gates which can be applied. After that, we initialize a `QuantumCircuit` object with one qubit, this means that their will be two possible states in the system and the state vector should be of length two. Then we apply a hadamard gate to the first and only qubit in the system. After that we write out the state vector by accessing an internal array of the complex valued probability amplitudes. The output of the code is: `[0.707107+0i, 0.707107+0i]`, this signifies that the hadamard was applied to both basis states of the system with an equal probability distribution because the magnitude squared of 0.707...+0i is 0.5..., which adds up to one, which satisfies the normalization condition.
 
+### The Pauli-x Gate
+
+The pauli-x gate is also known as the NOT gate, which is something that you probably recognize from classical computers. This means that the pauli-x gate flips the qubit state, so if the current state is $`\ket{0}`$ it will become $`\ket{1}`$ and vice versa. Its matrix is the following:
+
+```math
+X = \begin{bmatrix}
+    0 & 1\\
+    1 & 0
+    \end{bmatrix}
+```
+
+We can see the effect of the gate if we apply the pauli-x gate to qubit 0 in a 2 qubit system starting in the state $`\ket{00}`$. If we think about this logically, given that the simulator uses little-endian bit ordering, that is the least significant bit (LSB) is on the right, then we can assume that the final result will be the system ending up in the $`\ket{01}`$ state. Lets see if it's true!
+
+```d
+import std.stdio;
+import quantum.pure_state.qc;
+
+void main() {
+    QuantumCircuit qc = QuantumCircuit(2);
+    writeln("Initial state: ", qc.state.elems);
+    qc.pauli_x(0);
+    writeln("Resulting state: ", qc.state.elems);
+}
+// Output:
+//
+// Initial state: [1+0i, 0+0i, 0+0i, 0+0i]
+// Resulting state: [0+0i, 1+0i, 0+0i, 0+0i]
+```
+
+The order of basis states in a 2 qubit quantum system go in the same order as counting in the binary system, that is $`\ket{00}, \ket{01}, \ket{10}, \ket{11}`$, and the output array follows the same order from left to right, so as we can see the intial state was 100% $`\ket{00}`$ and the result was 100% the $`\ket{01}`$ state. This clearly shows the effect of the pauli-x gate. 
