@@ -222,7 +222,7 @@ If you would like to see more examples of the pauli-y gate and try it yourself, 
 
 ### The s Gate 
 
-The s gate also called the $`\frac{\Pi}{2}`$ gate, applies a phase of i to the $`\ket{1}`$ component of a qubit and leaving the $`\ket{0}`$ component unchanged. The matrix for the s gate takes the following form:
+The s gate also called the $`\frac{\pi}{2}`$ gate, applies a phase of i to the $`\ket{1}`$ component of a qubit and leaving the $`\ket{0}`$ component unchanged. The matrix for the s gate takes the following form:
 
 ```math
 S = \begin{bmatrix}
@@ -243,6 +243,8 @@ void main() {
     qc.s(0);
     writeln("Resulting state: ", qc.state.elems);
 }
+// Output:
+//
 // Initial state: [0+0i, 1+0i, 0+0i, 0+0i]
 // Resulting state: [0+0i, 0+1i, 0+0i, 0+0i]
 ```
@@ -252,3 +254,37 @@ First, you can see we have introduced some new parameters to the `QuantumCircuit
 So, what is going on with the output of the circuit, well the system starts in state $`\ket{01}`$ and then we apply the s gate to qubit 0. The only state which has a 1 component on qubit 0 and has a non-zero amplitude is the $`\ket{01}`$ state so the phase of i is introduced to that state, which is signified by moving the 1 from the real part to the imaginary part of the complex number.
 
 If you would like to see more examples of the s gate and try it yourself, refer to `examples/05_s_example.d`.
+
+### The t gate
+
+The t gate also called the $`\frac{\pi}{8}`$ gate, is similiar to the s gate in that it applies a certain phase to the $`\ket{1}`$ component of a qubit. Specifically, it applies a phase of $`e^{i\frac{\pi}{4}}`$ to the $`\ket{1}`$ component of a qubit. The matrix that represents the t gate, takes the following form:
+
+```math
+T = \begin{bmatrix}
+    1 & 0 \\
+    0 & e^{i\frac{\pi}{4}} 
+    \end{bmatrix}
+```
+
+Using the t gate in QSLD would look like:
+
+```d
+import std.stdio;
+import quantum.pure_state.qc;
+
+void main() {
+    QuantumCircuit qc = QuantumCircuit(2, 1);
+    writeln("Iniital state: ", qc.state.elems);
+    qc.t(0);
+    writeln("Resulting state: ", qc.state.elems);
+}
+// Output:
+//
+// Iniital state: [0+0i, 1+0i, 0+0i, 0+0i]
+// Resulting state: [0+0i, 0.707107+0.707107i, 0+0i, 0+0i]
+```
+
+As you can see from above, an imaginary part was added to the complex number representing the amplitude for basis state $`\ket{01}`$. It is important to note that only global phase is affected when the s and t gate are applied in this specific example since it is so simple. When you start to combine gates, you will start to see the effects of relative phase which is what affects measurement results as discussed before. 
+
+If you would like to see more examples of the t gate and try it yourself, refer to `examples/06_t_example.d`.
+
