@@ -70,7 +70,15 @@ This says that the basis state $`\ket{0}`$ has some complex probability amplitud
 
 In order for a quantum computer to get the correct answer, it must be able to amplify the probability of the correct final result and decrease the probability of the incorrect results. This is where interference enters the picture, Generally, when you have qubits in superposition their individual wave functions interact either constructively (constructive interference) or destructively (destructive interference). When two waves interact constructively, their probability amplitudes multiply to get bigger, therefore making the real numbered probability bigger. When two waves interfere destructively, their amplitudes will multiply to cancel out or get smaller, therefore making the real numbered probabilities smaller.
 
-However, just having two waves interfere naturally may not be what you want and you may want to manipulate how they interfere. This is what phase allows you to do to some degree. A phase shift in terms of a continuous wave means that you shift the ridges and troughs in the wave in some direction in order to cause a different kind of interference between parts of the waves. Phase in mathematical terms is represented as an exponential and is generally described as a rotation around the unit circle in radians. The formal mathematical notation is $`e^{i\theta}`$. This will also be very important.
+However, just having two waves interfere naturally may not be what you want and you may want to manipulate how they interfere. This is what phase allows you to do to some degree. A phase shift in terms of a continuous wave means that you shift the ridges and troughs in the wave in some direction in order to cause a different kind of interference between parts of the waves. Their are two types of phase relative and global, which I will discuss in the proceeding sections. Phase in mathematical terms is represented as an exponential and is generally described as a rotation around the unit circle in radians. The formal mathematical notation is $`e^{i\theta}`$. This will also be very important.
+
+### Global Phase
+
+Global phase is the phase that can be factored out from the state of superposition because it makes no difference to the final result. Global phase is generally considered a part of any $`\ket{0}`$ state, the state must be all 0's in order for the global phase to be present in it. All the other states in superposition have a relative phase.
+
+### Relative Phase
+
+Relative phase is the phase that does make difference to the final result due to being applied to all other states execept the $`\ket{0}`$ state. If a relative phase is applied to any state in superposition the interference pattern of the wave function of the qubit will change and will affect how the computation finishes.  
 
 ## Quantum Gates
 
@@ -111,6 +119,8 @@ void main() {
 
 Before we get to the result of this code, lets break down what it's doing, first we import some libraries, the first of which is for writting to the stdout and then we import the most important thing, the `QuantumCircuit` object which is what defines most of the quantum system and gates which can be applied. After that, we initialize a `QuantumCircuit` object with one qubit, this means that their will be two possible states in the system and the state vector should be of length two. Then we apply a hadamard gate to the first and only qubit in the system. After that we write out the state vector by accessing an internal array of the complex valued probability amplitudes. The output of the code is: `[0.707107+0i, 0.707107+0i]`, this signifies that the hadamard was applied to both basis states of the system with an equal probability distribution because the magnitude squared of 0.707...+0i is 0.5..., which adds up to one, which satisfies the normalization condition.
 
+If you would like to see more examples of the hadamard and try it yourself, refer to `examples/01_hadamard_example.d`.
+
 ### The Pauli-x Gate
 
 The pauli-x gate is also known as the NOT gate, which is something that you probably recognize from classical computers. This means that the pauli-x gate flips the qubit state, so if the current state is $`\ket{0}`$ it will become $`\ket{1}`$ and vice versa. Its matrix is the following:
@@ -141,3 +151,104 @@ void main() {
 ```
 
 The order of basis states in a 2 qubit quantum system go in the same order as counting in the binary system, that is $`\ket{00}, \ket{01}, \ket{10}, \ket{11}`$, and the output array follows the same order from left to right, so as we can see the intial state was 100% $`\ket{00}`$ and the result was 100% the $`\ket{01}`$ state. This clearly shows the effect of the pauli-x gate. 
+
+If you would like to see more examples of the pauli-x gate and try it yourself, refer to `examples/02_pauli_x_example.d`.
+
+### The Pauli-z Gate
+
+You might be thinking that I skipped the pauli-y gate, however, their is a good reason for this that I will get to when I discuss the pauli-y gate next. The pauli-z gate performs a phase shift on the qubit(s) that it is applied to. This means that the alignment of the wave function is modified by some angle $`\theta`$ which represents how much the wave function of the given qubit will be displaced from the rest. However, only relative phase changes applied by the pauli-z gate make a difference to the final result. The pauli-z gate matrix take the following form:
+
+```math
+Z = \begin{bmatrix}
+    1 & 0 \\
+    0 & -1
+    \end{bmatrix}
+```
+
+An example of using the pauli-z gate with QSLD would be:
+
+```d
+import std.stdio;
+import quantum.pure_state.qc;
+
+void main() {
+    QuantumCircuit qc = QuantumCircuit(2);
+    writeln("Initial state: ", qc.state.elems);
+    qc.pauli_z(0);
+    writeln("Resulting state: ", qc.state.elems);
+}
+//Output:
+// 
+// Initial state: [1+0i, 0+0i, 0+0i, 0+0i]
+// Resulting state: [1+0i, -0+0i, 0+0i, -0+0i]
+```
+
+As you can see the real values of the second and fourth state in the state vector have been turned negative. However, with just this code and state vector, the phase shift will not affect anything relating to the result. I will give more useful examples later on.
+
+If you would like to see more examples of the pauli-z gate and try it yourself, refer to `examples/04_pauli_z_example.d`.
+
+### The Pauli-y Gate
+
+The pauli-y gate flips the value of a qubit and applies a phase shift, so it does what the pauli-x and pauli-z gate do together. The matrix for the pauli-y gate takes the following form:
+
+```math
+Y = \begin{bmatrix}
+    0 & -i \\
+    i & 0
+    \end{bmatrix}
+```
+
+Using the pauli-y gate with QSLD would look as follows:
+
+```d
+import std.stdio;
+import quantum.pure_state.qc;
+
+void main() {
+    QuantumCircuit qc = QuantumCircuit(2);
+    writeln("Initial state: ", qc.state.elems);
+    qc.pauli_y(0);
+    writeln("Resulting state: ", qc.state.elems);
+}
+// Output:
+// 
+// Initial state: [1+0i, 0+0i, 0+0i, 0+0i] 
+// Resulting state: [0+0i, 0-1i, 0+0i, 0+0i]
+```
+
+As you can see above, it flips the qubit at index 0, makes the imaginary part of the complex number 1 and then takes the conjugate of the complex number related to the second state in the superposition. The conjugation of the complex number as well as making the imaginary part 1 is considered adding a phase to the second state in the superposition. You might be confused as to how I know that it flips the qubit at index 0, it is simple, the first state is 00 so the second state must be 01 as that is equialent to 1 in binary.
+
+If you would like to see more examples of the pauli-y gate and try it yourself, refer to `examples/03_pauli_y_example.d`.
+
+### The s Gate 
+
+The s gate also called the $`\frac{\Pi}{2}`$ gate, applies a phase of i to the $`\ket{1}`$ component of a qubit and leaving the $`\ket{0}`$ component unchanged. The matrix for the s gate takes the following form:
+
+```math
+S = \begin{bmatrix}
+    1 & 0 \\
+    0 & i
+   \end{bmatrix}
+```
+
+Using the s gate in QSLD would look like:
+
+```d 
+import std.stdio;
+import quantum.pure_state.qc;
+
+void main() {
+    QuantumCircuit qc = QuantumCircuit(2, 1);
+    writeln("Initial state: ", qc.state.elems);
+    qc.s(0);
+    writeln("Resulting state: ", qc.state.elems);
+}
+// Initial state: [0+0i, 1+0i, 0+0i, 0+0i]
+// Resulting state: [0+0i, 0+1i, 0+0i, 0+0i]
+```
+
+First, you can see we have introduced some new parameters to the `QuantumCircuit` object, the second parameter signifies the index of the state you would like to start on, so index 0 would be $`\ket{00}`$ (this is default), index 1 would be $`\ket{01}`$ so on an d so forth. Therefore, `QuantumCircuit qc = QuantumCircuit(2, 1);` says I want a 2 qubit system with starting state at index 1 which again is $`\ket{01}`$.
+
+So, what is going on with the output of the circuit, well the system starts in state $`\ket{01}`$ and then we apply the s gate to qubit 0. The only state which has a 1 component on qubit 0 and has a non-zero amplitude is the $`\ket{01}`$ state so the phase of i is introduced to that state, which is signified by moving the 1 from the real part to the imaginary part of the complex number.
+
+If you would like to see more examples of the s gate and try it yourself, refer to `examples/05_s_example.d`.
