@@ -288,3 +288,32 @@ As you can see from above, an imaginary part was added to the complex number rep
 
 If you would like to see more examples of the t gate and try it yourself, refer to `examples/06_t_example.d`.
 
+### The $`R_x`$ Gate
+
+The $`R_x`$ gate rotates the qubit around the x-axis, this means that the orientation of a qubits spin will be rotated by some angle $`\theta`$ around the x-axis. This may not make much sense as of right now, in order to fully understand you need to understand the bloch sphere, which is the visual representation of a qubits state. I will explain what the bloch sphere is and how it works later on. However, the matrix which represents the $`R_x`$ gate takes the following form:
+
+```math
+R_x = \begin{bmatrix}
+      \cos(\frac{\theta}{2}) & -i \sin(\frac{\theta}{2}) \\
+      -i \sin(\frac{\theta}{2}) & \cos(\frac{\theta}{2})
+      \end{bmatrix}
+```
+
+Using the $`R_x`$ gate in QSLD would look like:
+
+```d
+import std.stdio
+import quantum.pure_state.qc;
+
+void main() {
+    QuantumCircuit qc = QuantumCircuit(1);
+    writeln("Initial state: ", qc.state.elems);
+    qc.rx(0, PI / 2);
+    writeln("Resulting state: ", qc.state.elems);
+}
+// Output:
+// Initial state: [1+0i, 0+0i]
+// Resulting state: [0.707107+0i, 0-0.707107i]
+```
+
+As you can see above, the qubit is being rotated by $`\frac{\Pi}{2}`$, this is a 90 degree rotation about the x-axis. This means that the qubit attains a negative relative phase on the $`\ket{1}`$ state, this relative phase is why the qubit is now considered to be in the $`\ket{-i}`$ state. However, where did the i come from? Well that is partly a result of the matrix of the $`R_x`$ gate and the amount of rotation in this example. Since the qubit was only rotated 90 degrees then it wont end on the opposite end of the x-axis, instead it will end up on the negative end of y-axis which corresponds to the $`\ket{-i}`$ state. This explanation of the why the state is what it is will make more sense once the bloch sphere is explained. 
