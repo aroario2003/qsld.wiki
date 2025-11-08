@@ -378,3 +378,16 @@ void main() {
 ```
 
 As you can see above we first put the qubit into the $`\ket{+}`$ state and then apply a rotation of $`\Pi`$ around the z-axis. The reason we must first put the qubit into superposition before applying the rotation is because first it shows how the $`R_z`$ gate can be useful and also it allows the gate to apply a relative phase between $`\ket{0}`$ and $`\ket{1}`$. The relative phase is shown in the difference in sign between the imaginary terms. We focus on the imaginary terms because the real parts of the complex numbers are essentially zero and negeligible.
+
+## The Bloch Sphere
+
+I would like to take a brief but important intermission from talking about gates, to talk about something that I mentioned multiple times in the rotation gate explanations, the bloch sphere. The bloch sphere is a 3d unit sphere which represents the state of a single qubit at any given moment throughout a circuit. The bloch sphere for the two states we discussed in rotation gate sections would look as follows:
+
+$`\ket{-i}`$:
+
+![-i state](../assets/bloch_example.png)
+
+$`\ket{+}`$:
+
+![plus state](../assets/plus_state_bloch.png)
+
