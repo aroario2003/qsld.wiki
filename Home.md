@@ -348,3 +348,33 @@ void main() {
 
 As you can see above the rotation by $`\frac{\Pi}{2}`$ results in an equal superpostion without any phase. This state of equal superpostion is also known as the $`\ket{+}`$ state on the bloch sphere.
 
+### The $`R_z`$ Gate
+
+The $`R_z`$ as you can already guess from previous explanations of the other rotation gates, rotates a qubit about the z-axis. The matrix for the $`R_z`$ gate takes the following form:
+
+```math 
+R_z = \begin{bmatrix}
+      e^{-i\frac{\theta}{2}} & 0 \\
+      0 & e^{i\frac{\theta}{2}}
+      \end{bmatrix}
+```
+
+Using the $`R_z`$ gate in QSLD would look like:
+
+```d
+import std.stdio;
+import quantum.pure_state.qc;
+
+void main() {
+    QuantumCircuit qc = QuantumCircuit(1);
+    writeln("Initial state: ", qc.state.elems);
+    qc.hadamard(0);
+    qc.rz(0, PI);
+    writeln("Resulting state: ", qc.state.elems);
+}
+// Output:
+// Initial state: [1+0i, 0+0i]
+// Resulting state: [-1.91662e-20-0.707107i, -1.91662e-20+0.707107i]
+```
+
+As you can see above we first put the qubit into the $`\ket{+}`$ state and then apply a rotation of $`\Pi`$ around the z-axis. The reason we must first put the qubit into superposition before applying the rotation is because first it shows how the $`R_z`$ gate can be useful and also it allows the gate to apply a relative phase between $`\ket{0}`$ and $`\ket{1}`$. The relative phase is shown in the difference in sign between the imaginary terms. We focus on the imaginary terms because the real parts of the complex numbers are essentially zero and negeligible.
