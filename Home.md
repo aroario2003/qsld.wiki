@@ -385,7 +385,7 @@ I would like to take a brief but important intermission from talking about gates
 
 $`\ket{-i}`$:
 
-![-i state](../assets/bloch_example.png)
+![-i state](assets/negative_i_bloch.png)
 
 $`\ket{+}`$:
 
