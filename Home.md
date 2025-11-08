@@ -389,5 +389,5 @@ $`\ket{-i}`$:
 
 $`\ket{+}`$:
 
-![plus state](../assets/plus_state_bloch.png)
+![plus state](assets/plus_state_bloch.png)
 
