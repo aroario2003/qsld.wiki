@@ -318,6 +318,8 @@ void main() {
 
 As you can see above, the qubit is being rotated by $`\frac{\Pi}{2}`$, this is a 90 degree rotation about the x-axis. This means that the qubit attains a negative relative phase on the $`\ket{1}`$ state, this relative phase is why the qubit is now considered to be in the $`\ket{-i}`$ state. However, where did the i come from? Well that is partly a result of the matrix of the $`R_x`$ gate and the amount of rotation in this example. Since the qubit was only rotated 90 degrees then it wont end on the opposite end of the x-axis, instead it will end up on the negative end of y-axis which corresponds to the $`\ket{-i}`$ state. This explanation of the why the state is what it is will make more sense once the bloch sphere is explained.
 
+If you would like to see more examples of the $`R_x`$ gate and try it yourself, refer to `examples/07_rx_example.d`.
+
 ### The $`R_y`$ Gate
 
 The $`R_y`$ gate similiar to the $`R_x`$ gate, rotates a qubit by some angle $`\theta`$ around the y-axis. The matrix which represents the $`R_y`$ gate takes the following form:
@@ -347,6 +349,8 @@ void main() {
 ```
 
 As you can see above the rotation by $`\frac{\Pi}{2}`$ results in an equal superpostion without any phase. This state of equal superpostion is also known as the $`\ket{+}`$ state on the bloch sphere.
+
+If you would like to see more examples of the $`R_y`$ gate and try it yourself, refer to `examples/08_ry_example.d`.
 
 ### The $`R_z`$ Gate
 
@@ -378,6 +382,8 @@ void main() {
 ```
 
 As you can see above we first put the qubit into the $`\ket{+}`$ state and then apply a rotation of $`\Pi`$ around the z-axis. The reason we must first put the qubit into superposition before applying the rotation is because first it shows how the $`R_z`$ gate can be useful and also it allows the gate to apply a relative phase between $`\ket{0}`$ and $`\ket{1}`$. The relative phase is shown in the difference in sign between the imaginary terms. We focus on the imaginary terms because the real parts of the complex numbers are essentially zero and negeligible.
+
+If you would like to see more examples of the $`R_z`$ gate and try it yourself, refer to `examples/09_rz_example.d`.
 
 ## The Bloch Sphere
 
@@ -428,3 +434,5 @@ void main() {
 // Superposition after CNOT: [0.707107+0i, 0+0i, 0+0i, 0.707107+0i]
 ```
 As you can see above, I first put the qubit at index 0 into superposition and then I apply a cnot which uses the qubit at index 0 as the control and the qubit at index 1 as the target. This means that because the qubit at index 0 is 1 in one of the basis states in the superpotion specifically $`\ket{01}`$ in little endian ordering, then the qubit at index 1 will be flipped which is what makes the amplitude swap from the second element in the state vector to the last element in the state vector.
+
+If you would like to see more examples of the CNOT gate and try it yourself, refer to `examples/12_cnot_example.d`.
