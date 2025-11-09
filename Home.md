@@ -391,3 +391,40 @@ $`\ket{+}`$:
 
 ![plus state](assets/plus_state_bloch.png)
 
+In both these images the axis defines which state the qubit is in. The yellow arrow, also called the **bloch vector** will not always be on the axis exactly. Sometimes, especially when a lot of relative phase is present, the bloch vector will be somewhere between the axes. The axes state correspondence is as follows: $`\ket{-i}`$ is on the negative end of the y-axis (the part going into the screen), $`\ket{+}`$ is on the positive x-axis, $`\ket{+i}`$ is on the positive y-axis and $`\ket{-}`$ is on the negative x-axis. The $`\ket{+i}`$ state represents a superposition with a phase of i on the state $`\ket{1}`$. On the other hand the $`\ket{-}`$ state represents a superposition with a negative phase on the state $`\ket{1}`$. 
+
+### Multi Qubit Gates
+
+### The CNOT Gate
+
+The CNOT gate also known as the controlled-not gate, is somewhat similiar to the pauli-x gate in that it flips a bit from $`\ket{0}`$ to $`\ket{1}`$ or $`\ket{1}`$ to $`\ket{0}`$. However, the cnot gate is what is known as a controlled gate and therefore it takes two qubits as input and flips one only if the other is in the state $`\ket{1}`$. The qubit which controls the flip is known as the control qubit and the qubit that is flipped as a result of the state of the contorl is known as the target qubit. The CNOT gate is usually used to generate entanglement between two qubits. The CNOT gate has the following matrix:
+
+```math
+CNOT = \begin{bmatrix}
+       1 & 0 & 0 & 0 \\
+       0 & 1 & 0 & 0 \\
+       0 & 0 & 0 & 1 \\
+       0 & 0 & 1 & 0 
+       \end{bmatrix}
+```
+
+As you can see this is very close to the identity matrix of dimension 4, however, the last two 1s are swapped, this is what flips the target qubit if the control qubit is in the state $`\ket{1}`$. Also, as you can see the matrix is now 4x4 instead of 2x2 because we have 4 possible basis states instead of 2, since the number of basis states increases as $`2^{N}`$ for N qubits and we have 2 qubits. You might ask, how does this matrix implement the conditional logic to say "if control = 0 then do nothing and if control = 1 then flip target". Well this is encoded in the structure of the matrix itself. The top half encodes the identity matrix which means that any basis state where the control is 0 (e.g. $`\ket{00}`$ and $`\ket{01}`$), the target will not be flipped. However, for any state where the control is 1 (e.g. $`\ket{10}`$ and $`\ket{11}`$) that corresponds to the bottom half which encodes the pauli-x gate, which means that the target will be flipped. Using the CNOT gate in QSLD would look like:
+
+```d
+import std.stdio;
+import quantum.pure_state.qc;
+
+void main() {
+    QuantumCircuit qc = QuantumCircuit(2);
+    writeln("Intial state: ", qc.state.elems);
+    qc.hadamard(0);
+    writeln("Superpostion of qubit at index 0: ", qc.state.elems);
+    qc.cnot(0, 1);
+    writeln("Superposition after CNOT: ", qc.state.elems);
+}
+// Output:
+// Intial state: [1+0i, 0+0i, 0+0i, 0+0i]
+// Superpostion of qubit at index 0: [0.707107+0i, 0.707107+0i, 0+0i, 0+0i]
+// Superposition after CNOT: [0.707107+0i, 0+0i, 0+0i, 0.707107+0i]
+```
+As you can see above, I first put the qubit at index 0 into superposition and then I apply a cnot which uses the qubit at index 0 as the control and the qubit at index 1 as the target. This means that because the qubit at index 0 is 1 in one of the basis states in the superpotion specifically $`\ket{01}`$ in little endian ordering, then the qubit at index 1 will be flipped which is what makes the amplitude swap from the second element in the state vector to the last element in the state vector.
