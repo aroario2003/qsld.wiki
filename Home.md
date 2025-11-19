@@ -436,3 +436,36 @@ void main() {
 As you can see above, I first put the qubit at index 0 into superposition and then I apply a cnot which uses the qubit at index 0 as the control and the qubit at index 1 as the target. This means that because the qubit at index 0 is 1 in one of the basis states in the superpotion specifically $`\ket{01}`$ in little endian ordering, then the qubit at index 1 will be flipped which is what makes the amplitude swap from the second element in the state vector to the last element in the state vector.
 
 If you would like to see more examples of the CNOT gate and try it yourself, refer to `examples/12_cnot_example.d`.
+
+### The Swap Gate
+
+The swap gate is another gate which takes two qubits as input but unlike the CNOT gate it does not use one qubit as the control and one as the target. Instead it swaps the two qubits in position so that other operations may be performed during the circuit. The matrix of the swap gate looks like the following:
+
+```math
+SWAP = \begin{bmatrix}
+       1 & 0 & 0 & 0 \\
+       0 & 0 & 1 & 0 \\
+       0 & 1 & 0 & 0 \\
+       0 & 0 & 0 & 1
+       \end{bmatrix}
+```
+
+As you can see from the matrix form the gate will swap the state $`\ket{01}`$ with $`\ket{10}`$ and vice versa. This is because the 1s in the middle of the matrix have changed positions from where they are in the identity matrix to one position after or one position before. To use the swap gate in the qsld would look like:
+
+```d
+import std.stdio;
+import quantum.pure_state.qc;
+
+void main() {
+    QuantumCircuit qc = QuantumCircuit(2, 1);
+    writeln("Initial state: ", qc.state.elems);
+    qc.swap(0, 1);
+    writeln("Resulting state: ", qc.state.elems);
+}
+// Output:
+// Initial state: [0+0i, 1+0i, 0+0i, 0+0i]
+// Resulting state: [0+0i, 0+0i, 1+0i, 0+0i]
+```
+
+From the above we can see that the quantum circuit is initialized to the state $`\ket{01}`$ and then the swap gate is applied which causes the probability amplitude to jump to the $`\ket{10}`$.
+
